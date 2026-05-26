@@ -8,6 +8,39 @@ Basis: static source reading only
 
 ---
 
+## 워크플로우 개념 지도
+
+아래 그림만 먼저 보면, 이 문서가 설명하는 전체 흐름을 빠르게 잡을 수 있다.
+
+```mermaid
+flowchart TD
+    A["1. 문서 업로드 +<br/>simulation requirement 입력"] --> B["2. 프로젝트 생성 + ontology 생성<br/>무엇을 사람/조직/관계로 볼지 정의"]
+    B --> C["3. Zep Graph 빌드<br/>정의된 ontology로 실제 엔티티/관계 그래프 생성"]
+    C --> D["4-1. 시뮬레이션 생성<br/>graph 기반 실행 단위 만들기"]
+    D --> E["4-2. 시뮬레이션 준비<br/>OASIS Agent Profile + simulation config 생성"]
+    E --> F["4-3. 시뮬레이션 실행<br/>round 단위로 가상 SNS 상호작용 진행"]
+    F --> G["5. 리포트 생성 + 인터랙션<br/>결과 요약, 채팅, 설문/인터뷰"]
+```
+
+같은 흐름을 더 단순하게 말하면:
+
+| 단계 | 쉽게 말하면 | 핵심 산출물 |
+| --- | --- | --- |
+| 1 | 분석할 자료와 질문을 넣는다 | 업로드 파일, simulation requirement |
+| 2 | 이 사건을 어떤 구조로 읽을지 틀을 만든다 | project, ontology |
+| 3 | 문서 속 인물/조직/관계를 실제 그래프로 만든다 | Zep graph |
+| 4 | 그래프를 시뮬레이션 가능한 세계로 바꿔 실행한다 | simulation, agent profiles, config, run result |
+| 5 | 실행 결과를 읽고 질문한다 | report, chat, survey/interview |
+
+이 문서를 읽을 때는 아래처럼 이해하면 쉽다.
+
+> **문서 → 해석 틀(ontology) → 그래프(Zep) → 시뮬레이션(OASIS) → 결과 리포트**
+
+즉, MoneyBall은 문서를 바로 시뮬레이션하는 것이 아니라,  
+**문서를 먼저 구조화한 뒤 그 구조를 기반으로 시뮬레이션을 실행하는 파이프라인**이다.
+
+---
+
 ## 전체 흐름 한눈에 보기
 
 1. **Upload docs + simulation requirement**
